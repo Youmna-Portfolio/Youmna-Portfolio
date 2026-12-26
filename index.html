@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youmna El-Zayat, Motion Graphics Designer</title>
+<meta name="claude:search" content="A video portfolio for Youmna El-Zayat, motion graphics designer: editorial serif type, hand-drawn scribbles that draw themselves, a pencil trail that follows the mouse, a moving brand row and tilting project cards, in off-white and black.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#161514;--mute:#6f6b65;--tile:#f0efed;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 1rem/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:64rem;margin:auto;padding:1.5rem}
+h1,h2,h3,.run span{font-family:'Playfair Display',Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(4rem,17vw,11rem);padding-top:10vh}
+h1 b{display:inline-block;font-weight:400;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin:7rem 0 1.5rem}
+h3{font-size:1.4rem;margin-top:.75rem}
+p,li span{color:var(--mute)}
+a{color:inherit}
+.intro{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-end;margin-top:1.5rem}
+.intro p{max-width:22rem;font-size:1.15rem}
+.intro img{width:min(18rem,100%);rotate:2deg;filter:grayscale(1);transition:.5s}
+.intro img:hover{filter:none;rotate:-2deg}
+.scrib{display:block;width:14rem;fill:none;stroke:var(--ink);stroke-width:1}
+.scrib path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.scrib.seen path{stroke-dashoffset:0}
+.marquee{overflow:hidden;border-block:1px solid var(--ink);padding:1.25rem 0;margin:6rem -50vw 0;rotate:-1.5deg}
+.run{align-items:center;display:flex;width:max-content;animation:run 56s linear infinite}
+.run span{font-size:2.3rem;padding:0 2.75rem;white-space:nowrap}
+@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:3rem 2rem}
+article{transition:transform .25s}
+.thumb{aspect-ratio:4/3;background:var(--tile);display:grid;place-items:center;color:var(--mute)}
+ul{list-style:none;padding:0}
+li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:1rem 0;border-bottom:1px solid var(--tile);transition:padding .3s}
+li:hover{padding-left:1.25rem}
+li b{font:400 1.4rem 'Playfair Display',serif}
+footer{margin:4rem 0 2rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.run{animation:none}canvas{display:none}.scrib path{stroke-dashoffset:0}}
+.tag{font:italic 400 clamp(1.6rem,5vw,2.6rem) 'Playfair Display',Georgia,serif;color:var(--ink);margin-top:.5rem}
+.tag span{display:inline-block;padding:.35em .1em}
+article{cursor:pointer}
+dialog{margin:auto;width:min(52rem,94vw);max-height:90vh;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:1.5rem}
+dialog button{float:right;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit}
+.vids{display:grid;gap:1.25rem;margin-top:1.25rem}
+.vids video{width:100%;max-height:70vh;background:#000}
+h1{white-space:nowrap}
+.thumb{overflow:hidden;grid-template:100%/100%;text-align:center;align-items:center}
+.contact{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;font-size:.9rem}
+.run span{display:flex;align-items:center;justify-content:center;height:5rem;line-height:1}
+.art{flex:1 1 14rem;max-width:18rem}
+.art p{font-size:.95rem}
+#art{width:100%;overflow:visible;fill:var(--bg);stroke:var(--ink);stroke-width:1.1;touch-action:pan-y}
+.par{transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.pop{transition:rotate 1s cubic-bezier(.2,1.4,.4,1),scale .6s cubic-bezier(.2,1.6,.4,1);cursor:pointer}
+.pop:hover{rotate:90deg;scale:1.18}
+#art :is(path,circle,ellipse,polygon){stroke-dasharray:1;animation:draw 2.4s ease both}
+@keyframes draw{from{stroke-dashoffset:1;fill-opacity:0}}
+@media (prefers-reduced-motion:reduce){#art :is(path,circle,ellipse,polygon){animation:none}.par,.pop{transition:none}}
+.portrait{width:min(20rem,100%);margin:2rem auto 0;text-align:center}
+.photo{position:relative;isolation:isolate}
+.intro .photo img{display:block;position:relative;z-index:1;width:100%}
+.behind{position:absolute;left:-20%;top:50%;translate:0 -50%;width:140%;aspect-ratio:1;overflow:visible;fill:var(--bg);stroke:var(--ink);stroke-width:1.2;pointer-events:none}
+.behind :is(path,circle,ellipse,polygon){stroke-dasharray:1;animation:draw 2.4s ease both}
+.behind .pop{pointer-events:visiblePainted}
+.behind.front{z-index:2}
+.burst{transition:translate .6s cubic-bezier(.2,1.6,.4,1),rotate .6s}
+.photo:hover .burst{translate:var(--x) var(--y)}
+.photo:hover .pop{rotate:45deg}
+.portrait .tag{margin:2.5rem 0 0;font-size:clamp(1.5rem,6vw,2rem);white-space:nowrap}
+.portrait .scrib{margin:auto}
+@media (max-width:40rem){.portrait{width:70%;margin-top:3rem}}
+@media (prefers-reduced-motion:reduce){.behind :is(path,circle,ellipse,polygon){animation:none}.burst{transition:none}}
+.marquee{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.marquee img{pointer-events:none}
+.run span[data-p]{transition:scale .25s}
+.run span[data-p]:hover{scale:1.12}
+.ph{display:block;padding:1rem;color:var(--ink);font-size:.9rem}
+.ph b{display:block;margin-top:.4rem;font:italic 400 1.5rem/1.2 'Playfair Display',Georgia,serif}
+.marquee{position:relative;padding:1.5rem 0}
+.marquee{border-block:0}
+.edge{position:absolute;left:0;width:100%;height:16px;fill:none;stroke:var(--ink);stroke-width:1;pointer-events:none}
+.edge.t{top:0}.edge.b{bottom:0}
+.marquee.fast .run span{filter:url(#mblur)}
+.marquee.fast .run span{animation:bounce .5s ease-in-out infinite alternate}
+.marquee.fast .run span:nth-child(3n+2){animation-delay:-.17s}
+.marquee.fast .run span:nth-child(3n){animation-delay:-.34s}
+@keyframes bounce{from{translate:0 4px}to{translate:0 -4px}}
+.hint{display:flex;justify-content:center;align-items:center;gap:.45rem;margin:4.5rem 0 -4.75rem;rotate:-3deg;pointer-events:none}
+.hint em{font:italic 400 1.15rem 'Playfair Display',Georgia,serif}
+.hint svg{overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ff{width:2.1rem;scale:-1 1}
+.ff path{animation:nudge 1.4s ease-in-out infinite;transition:fill .2s;fill:transparent}
+.ff path+path{animation-delay:.14s}
+.swirl{width:2.2rem;align-self:flex-end;translate:0 .7rem}
+@keyframes nudge{0%,55%,100%{translate:0 0}25%{translate:4px 0}}
+.hint:has(+ .marquee.fast) .ff path{fill:var(--ink);animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){.hint{visibility:hidden}}
+.hint .swirl{scale:-1 1}
+.run img{filter:brightness(0) opacity(.28);transition:filter .35s}
+.run span.lit img{filter:brightness(1) opacity(1)}
+@media (hover:hover){.run span:hover img{filter:brightness(1) opacity(1)}}
+.contact a{display:inline-flex;align-items:center;gap:.4rem}
+.contact a:nth-child(odd) .ico{rotate:-7deg}.contact a:nth-child(even) .ico{rotate:6deg}
+.ico{overflow:visible;width:1.4rem;height:1.4rem;flex:none;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.ico *{transform-box:view-box;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.ico .front,.ico .top,.ico .flap{fill:var(--bg)}
+.i-mail .letter,.i-tel .waves,.i-be .line,.i-work .f1,.i-work .f2{opacity:0}
+.i-mail .letter{transform:translateY(5px)}.i-mail .flap{transform-origin:12px 9px}
+a:is(:hover,:focus-visible) .i-mail .flap{transform:scaleY(-1)}
+a:is(:hover,:focus-visible) .i-mail .letter{opacity:1;transform:translateY(-3px);transition-delay:.15s}
+a:is(:hover,:focus-visible) .i-tel .phone{transform-origin:12px 12px;animation:ring .9s linear infinite}
+a:is(:hover,:focus-visible) .i-tel .waves{opacity:1;animation:blink .45s steps(2) infinite}
+@keyframes ring{0%,60%,100%{transform:none}8%,24%,40%{transform:rotate(-14deg)}16%,32%,48%{transform:rotate(14deg)}}
+@keyframes blink{50%{opacity:0}}
+a:is(:hover,:focus-visible) .i-work .f1{opacity:1;transform:translate(-3px,-7px) rotate(-12deg);transform-origin:9px 12px}
+a:is(:hover,:focus-visible) .i-work .f2{opacity:1;transform:translate(3px,-8px) rotate(10deg);transform-origin:15px 12px;transition-delay:.08s}
+.i-cv .s1,.i-cv .s2{fill:var(--bg)}
+a:is(:hover,:focus-visible) .i-cv .s1{transform:translate(-6px,1px) rotate(-12deg);transform-origin:12px 20px}
+a:is(:hover,:focus-visible) .i-cv .s2{transform:translate(6px,1px) rotate(12deg);transform-origin:12px 20px}
+.i-be .line{stroke-dasharray:1;stroke-dashoffset:1}
+a:is(:hover,:focus-visible) .i-be .line{opacity:1;animation:pline 2s linear infinite}
+a:is(:hover,:focus-visible) .i-be .pen{animation:pmove 2s linear infinite}
+@keyframes pline{0%,100%{stroke-dashoffset:1}60%{stroke-dashoffset:0}}
+@keyframes pmove{0%{transform:translate(-5px,0) scale(.8)}15%{transform:translate(-2.2px,-2.84px) scale(.8)}30%{transform:translate(1.05px,-1.75px) scale(.8)}45%{transform:translate(4.5px,-.28px) scale(.8)}60%{transform:translate(8px,-2px) scale(.8)}70%{transform:translate(4.5px,-.28px) scale(.8)}80%{transform:translate(1.05px,-1.75px) scale(.8)}90%{transform:translate(-2.2px,-2.84px) scale(.8)}100%{transform:translate(-5px,0) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.ico *{animation:none!important;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="ink"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mblur" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="2.5 0"/></filter></svg>
+<main>
+<nav class="contact"><a href="mailto:Yomnahishammohamed@gmail.com"><svg class="ico i-mail" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 9.5Q9 8.4 21.4 9C20.6 13 21.8 16 21 20Q12 19 2.8 20.2C3.6 16 2.4 13 3.4 8.6M3 19.4L9.6 14M20.6 19.6L14.4 14"/><path class="letter" pathLength="1" d="M7 16V5.5Q12 4.8 17 5.6V16M9.5 8.5H14.6M9.4 11H13"/><path class="flap" pathLength="1" d="M2.8 9.2Q8 12.6 12.2 15.4Q16 12.4 21.8 9"/></svg>Yomnahishammohamed@gmail.com</a><a href="tel:+201060661016"><svg class="ico i-tel" viewBox="0 0 24 24" aria-hidden="true"><g class="phone"><path pathLength="1" d="M6.2 3.4C8 2.6 9.6 3 10.2 4.2L11 8.6C10 9.8 9 10.2 8.2 11Q10 14.6 13.4 16.2L15.6 13.4C17 13.6 19 14.2 20.4 15C21.4 17 21 19.6 18.6 20.6C10 21.6 3.6 13 3.2 6.4Q3.8 3.6 7.4 2.8M5 4.6Q3 8 4.8 11.4"/></g><path class="waves" pathLength="1" d="M15 3Q19.5 4 20.8 8.6M15.4 6Q17.4 6.6 18 9"/></svg>010 6066 1016</a><a href="tel:+201117667008"><svg class="ico i-tel" viewBox="0 0 24 24" aria-hidden="true"><g class="phone"><path pathLength="1" d="M6.2 3.4C8 2.6 9.6 3 10.2 4.2L11 8.6C10 9.8 9 10.2 8.2 11Q10 14.6 13.4 16.2L15.6 13.4C17 13.6 19 14.2 20.4 15C21.4 17 21 19.6 18.6 20.6C10 21.6 3.6 13 3.2 6.4Q3.8 3.6 7.4 2.8M5 4.6Q3 8 4.8 11.4"/></g><path class="waves" pathLength="1" d="M15 3Q19.5 4 20.8 8.6M15.4 6Q17.4 6.6 18 9"/></svg>011 1766 7008</a><a href="https://www.behance.net/YomnaElZayatt" target="_blank" rel="noopener"><svg class="ico i-be" viewBox="0 0 24 24" aria-hidden="true"><path class="line" pathLength="1" d="M4.6 2C8-6 13 6 17.6 0"/><g class="pen"><path pathLength="1" d="M12.3 2.6Q14.6 7 18.4 11.6Q16.6 15 15.2 18.3Q12 17.6 8.6 18.4Q7.4 15 5.6 12Q9 7.4 12.8 2.2M11.6 3.5L11.8 11M14 13C14 11 10.4 10.6 10 12.8C9.8 15.4 14.6 15.4 13.6 12"/></g></svg>Behance</a><a href="https://drive.google.com/drive/folders/121lsUq_4DYox94S_JmdBqySILyh64xTl" target="_blank" rel="noopener"><svg class="ico i-work" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.2 19V5.4Q6 4.6 9 5L11.4 7.6Q16 6.8 20.4 7.4V12"/><path class="f1" pathLength="1" d="M6 14L6.6 8.6L12.4 9.2L12 14Z"/><path class="f2" pathLength="1" d="M12 14L13.4 8.8L18.6 10L17.6 14Z"/><path class="front" pathLength="1" d="M3 19Q2.4 14 2.8 11Q11 9.8 21.8 10.8C20.8 14 21.6 17 20.8 19.4C15 18.6 9 20 3 19Z"/></svg>Work portfolio</a><a href="https://drive.google.com/file/d/1JnEU23BWwRPSHZoJtB2sb7niMAsnh8ov/view?usp=drive_link" target="_blank" rel="noopener"><svg class="ico i-cv" viewBox="0 0 24 24" aria-hidden="true"><path class="s1" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path class="s2" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path class="top" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path pathLength="1" d="M13.8 3.2V8.2L19.4 8.2M8 12.4Q11 11.4 16 12M8.2 16Q10 15.2 11 16.4T14.4 15.8"/></svg>CV</a></nav>
+<h1 id="name" aria-label="Youmna El-Zayat"><b aria-hidden="true">Y</b><b aria-hidden="true">o</b><b aria-hidden="true">u</b><b aria-hidden="true">m</b><b aria-hidden="true">n</b><b aria-hidden="true">a</b><br><b aria-hidden="true">E</b><b aria-hidden="true">l</b><b aria-hidden="true">-</b><b aria-hidden="true">Z</b><b aria-hidden="true">a</b><b aria-hidden="true">y</b><b aria-hidden="true">a</b><b aria-hidden="true">t</b></h1>
+<svg class="scrib a" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M6 34C22 30 40 20 34 14S22 28 40 34S76 24 68 16S56 32 76 36S112 26 104 18S94 34 114 36C140 38 160 28 194 24"/></svg>
+<div class="intro"><div class="art"><p>Motion Graphics Designer</p><svg id="art" viewBox="35 10 290 220" aria-hidden="true"><g transform="translate(125 125)"><g class="par" data-d="8"><g class="pop"><path pathLength="1" transform="rotate(0)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(45)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(90)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(135)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(180)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(225)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(270)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><path pathLength="1" transform="rotate(315)" d="M0 0C-34-26-30-78 0-80C30-78 34-26 0 0Z"/><circle pathLength="1" r="17"/><circle pathLength="1" r="7"/></g></g></g><g transform="translate(225 170)"><g class="par" data-d="22"><g class="pop"><circle pathLength="1" r="46"/><path pathLength="1" d="M2 2C10-4 12 10 2 12C-12 14-16-6-4-12C12-20 28-4 20 14C10 34-24 30-28 6C-32-22-4-38 20-28C40-18 42 14 26 30"/></g></g></g><g transform="translate(222 82)"><g class="par" data-d="34"><g class="pop"><polygon pathLength="1" points="0.0,-30.0 6.4,-6.4 30.0,-0.0 6.4,6.4 0.0,30.0 -6.4,6.4 -30.0,0.0 -6.4,-6.4"/></g></g></g></svg></div><div class="portrait"><div class="photo"><svg class="behind" viewBox="0 0 400 400" aria-hidden="true"><g transform="translate(372 82)"><g class="burst" style="--x:20px;--y:-14px"><g class="par" data-d="38"><g class="pop"><path pathLength="1" style="fill:none" d="M-38 22C-30-30 10 32 36-22"/><path pathLength="1" d="M-45 22a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/><path pathLength="1" d="M29-22a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/></g></g></g></g><g transform="translate(34 338)"><g class="burst" style="--x:-18px;--y:14px"><g class="par" data-d="22"><g class="pop"><circle pathLength="1" r="27"/><path pathLength="1" d="M-7-11Q-7-15-3-13L12-3Q16 0 12 3L-3 13Q-7 15-7 11Z"/></g></g></g></g></svg><img src="images/photo.jpg" alt="Youmna wearing headphones, holding a small clay figure"><svg class="behind front" viewBox="0 0 400 400" aria-hidden="true"><g transform="translate(82 72)"><g class="burst" style="--x:-18px;--y:-16px"><g class="par" data-d="28"><g class="pop"><circle pathLength="1" r="12"/><path pathLength="1" transform="rotate(0)" d="M0-19V-31"/><path pathLength="1" transform="rotate(45)" d="M0-19V-31"/><path pathLength="1" transform="rotate(90)" d="M0-19V-31"/><path pathLength="1" transform="rotate(135)" d="M0-19V-31"/><path pathLength="1" transform="rotate(180)" d="M0-19V-31"/><path pathLength="1" transform="rotate(225)" d="M0-19V-31"/><path pathLength="1" transform="rotate(270)" d="M0-19V-31"/><path pathLength="1" transform="rotate(315)" d="M0-19V-31"/></g></g></g></g></svg></div><h2 class="tag"><span>less still,</span> <span>more thrill.</span></h2><svg class="scrib c" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M6 34C22 30 40 20 34 14S22 28 40 34S76 24 68 16S56 32 76 36S112 26 104 18S94 34 114 36C140 38 160 28 194 24"/></svg></div></div>
+<div class="hint" aria-label="Press and hold the brand bar to speed it up"><svg class="swirl" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 9C20-1 38 6 33 17S18 18 25 12S44 18 37 35"/><path d="M31 30L37 36L42 28"/></svg><svg class="ff" viewBox="0 0 46 30" aria-hidden="true"><path d="M5 5Q5 3 7 4L21 13Q24 15 21 17L8 26Q5 28 5 24Q6 15 5 5Z"/><path d="M24 5Q24 3 26 4L40 13Q43 15 40 17L27 26Q24 28 24 24Q25 15 24 5Z"/></svg><em>hold</em></div>
+<div class="marquee" aria-label="Brands"><div class="run"></div></div>
+<h2>Projects</h2><svg class="scrib b" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M6 34C22 30 40 20 34 14S22 28 40 34S76 24 68 16S56 32 76 36S112 26 104 18S94 34 114 36C140 38 160 28 194 24"/></svg><div class="grid"><article><div class="thumb"><span class="ph">&#9654;<b>Nola</b></span></div><h3>Nola</h3><p>Rebranding</p><p>Agency: Buzz &amp; Co.</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Teen Shoky</b></span></div><h3>Teen Shoky</h3><p>Brand motion</p><p>Agency: The Brand Company</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Mostakbal City</b></span></div><h3>Mostakbal City</h3><p>Brand motion</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Selah El Telmeez</b></span></div><h3>Selah El Telmeez</h3><p>Rebranding</p><p>Agency: The Brand Company</p></article><article><div class="thumb"><span class="ph">&#9654;<b>RVRS</b></span></div><h3>RVRS</h3><p>Font animation</p><p>Agency: Buzz &amp; Co.</p></article><article><div class="thumb"><span class="ph">&#9654;<b>The Brand Company</b></span></div><h3>The Brand Company</h3><p>Rebranding</p><p>Agency: The Brand Company</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Bank NXT</b></span></div><h3>Bank NXT</h3><p>Brand motion</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Buffalo Burger</b></span></div><h3>Buffalo Burger</h3><p>Brand motion</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Cairo Food Week</b></span></div><h3>Cairo Food Week</h3><p>Brand motion</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>2023 Recap</b></span></div><h3>2023 Recap</h3><p>Showreel</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Egypt Foods</b></span></div><h3>Egypt Foods</h3><p>Logo animation</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Just Fruits</b></span></div><h3>Just Fruits</h3><p>Brand video</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Monginis</b></span></div><h3>Monginis</h3><p>Logo animation</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Shell Homage</b></span></div><h3>Shell Homage</h3><p>Sound design</p><p>Agency: NTSAL</p></article><article><div class="thumb"><span class="ph">&#9654;<b>The Global Conference for Giftedness &amp; Creativity</b></span></div><h3>The Global Conference for Giftedness &amp; Creativity</h3><p>Event branding</p><p>Agency: The Generator</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Valu</b></span></div><h3>Valu</h3><p>Personal study</p><p>Agency: Matter Branding</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Kayan City</b></span></div><h3>Kayan City</h3><p>Brand motion</p><p>Agency: The Brand Company</p></article><article><div class="thumb"><span class="ph">&#9654;<b>GFF Proposal</b></span></div><h3>GFF Proposal</h3><p>Poster animation &amp; typography</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Hero</b></span></div><h3>Hero</h3><p>Office branding</p><p>Agency: Artbox Studios</p></article><article><div class="thumb"><span class="ph">&#9654;<b>Wasla</b></span></div><h3>Wasla</h3><p>Identity animation</p></article></div>
+<h2>Where I’ve been</h2><ul></ul>
+<footer class="contact"><a href="mailto:Yomnahishammohamed@gmail.com"><svg class="ico i-mail" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 9.5Q9 8.4 21.4 9C20.6 13 21.8 16 21 20Q12 19 2.8 20.2C3.6 16 2.4 13 3.4 8.6M3 19.4L9.6 14M20.6 19.6L14.4 14"/><path class="letter" pathLength="1" d="M7 16V5.5Q12 4.8 17 5.6V16M9.5 8.5H14.6M9.4 11H13"/><path class="flap" pathLength="1" d="M2.8 9.2Q8 12.6 12.2 15.4Q16 12.4 21.8 9"/></svg>Yomnahishammohamed@gmail.com</a><a href="tel:+201060661016"><svg class="ico i-tel" viewBox="0 0 24 24" aria-hidden="true"><g class="phone"><path pathLength="1" d="M6.2 3.4C8 2.6 9.6 3 10.2 4.2L11 8.6C10 9.8 9 10.2 8.2 11Q10 14.6 13.4 16.2L15.6 13.4C17 13.6 19 14.2 20.4 15C21.4 17 21 19.6 18.6 20.6C10 21.6 3.6 13 3.2 6.4Q3.8 3.6 7.4 2.8M5 4.6Q3 8 4.8 11.4"/></g><path class="waves" pathLength="1" d="M15 3Q19.5 4 20.8 8.6M15.4 6Q17.4 6.6 18 9"/></svg>010 6066 1016</a><a href="tel:+201117667008"><svg class="ico i-tel" viewBox="0 0 24 24" aria-hidden="true"><g class="phone"><path pathLength="1" d="M6.2 3.4C8 2.6 9.6 3 10.2 4.2L11 8.6C10 9.8 9 10.2 8.2 11Q10 14.6 13.4 16.2L15.6 13.4C17 13.6 19 14.2 20.4 15C21.4 17 21 19.6 18.6 20.6C10 21.6 3.6 13 3.2 6.4Q3.8 3.6 7.4 2.8M5 4.6Q3 8 4.8 11.4"/></g><path class="waves" pathLength="1" d="M15 3Q19.5 4 20.8 8.6M15.4 6Q17.4 6.6 18 9"/></svg>011 1766 7008</a><a href="https://www.behance.net/YomnaElZayatt" target="_blank" rel="noopener"><svg class="ico i-be" viewBox="0 0 24 24" aria-hidden="true"><path class="line" pathLength="1" d="M4.6 2C8-6 13 6 17.6 0"/><g class="pen"><path pathLength="1" d="M12.3 2.6Q14.6 7 18.4 11.6Q16.6 15 15.2 18.3Q12 17.6 8.6 18.4Q7.4 15 5.6 12Q9 7.4 12.8 2.2M11.6 3.5L11.8 11M14 13C14 11 10.4 10.6 10 12.8C9.8 15.4 14.6 15.4 13.6 12"/></g></svg>Behance</a><a href="https://drive.google.com/drive/folders/121lsUq_4DYox94S_JmdBqySILyh64xTl" target="_blank" rel="noopener"><svg class="ico i-work" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.2 19V5.4Q6 4.6 9 5L11.4 7.6Q16 6.8 20.4 7.4V12"/><path class="f1" pathLength="1" d="M6 14L6.6 8.6L12.4 9.2L12 14Z"/><path class="f2" pathLength="1" d="M12 14L13.4 8.8L18.6 10L17.6 14Z"/><path class="front" pathLength="1" d="M3 19Q2.4 14 2.8 11Q11 9.8 21.8 10.8C20.8 14 21.6 17 20.8 19.4C15 18.6 9 20 3 19Z"/></svg>Work portfolio</a><a href="https://drive.google.com/file/d/1JnEU23BWwRPSHZoJtB2sb7niMAsnh8ov/view?usp=drive_link" target="_blank" rel="noopener"><svg class="ico i-cv" viewBox="0 0 24 24" aria-hidden="true"><path class="s1" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path class="s2" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path class="top" pathLength="1" d="M5.4 3.2Q10 2.4 14.2 3.2L19.4 8.2C18.6 12 19.8 17 18.8 21.2C14 20.4 10 21.8 4.8 20.8C5.8 15 4.4 9 5.4 3.2Z"/><path pathLength="1" d="M13.8 3.2V8.2L19.4 8.2M8 12.4Q11 11.4 16 12M8.2 16Q10 15.2 11 16.4T14.4 15.8"/></svg>CV</a></footer>
+</main>
+<dialog id="project"><button>Close</button><h3></h3><p></p><p class="desc"></p><div class="vids"></div><p class="agency" style="margin-top:1.25rem"></p></dialog>
+<script>
+/* ===== EDIT HERE / عدّلي هنا ===== */
+
+// Brands: a name, or a logo file like "logos/valu.png"
+const BRANDS = [
+  "logos/valu.png",
+  "logos/selah.png",
+  "logos/bank-nxt.png",
+  "logos/nola.png",
+  "logos/hero.png",
+  "logos/monginis.png",
+  "logos/mostakbal.png",
+];
+
+// Logo click opens a project: "brand from the list above": "project title"
+const LINKS = {
+  "logos/hero.png": "Hero",
+  "logos/nola.png": "Nola",
+  "logos/selah.png": "Selah El Telmeez",
+  "logos/valu.png": "Valu",
+  "logos/bank-nxt.png": "Bank NXT",
+  "logos/monginis.png": "Monginis",
+  "logos/mostakbal.png": "Mostakbal City",
+};
+
+// Projects: paste Vimeo or Drive links, e.g. videos: ["https://vimeo.com/123", "https://drive.google.com/file/d/ID/view"]
+// Add tall: true to a project with vertical videos
+const WORK = [
+  { title: "Nola", role: "Rebranding", agency: "Buzz & Co.", videos: ["https://vimeo.com/1258055806"] },
+  { title: "Teen Shoky", role: "Brand motion", agency: "The Brand Company", videos: ["https://vimeo.com/1258048981", "https://vimeo.com/1258048955", "https://vimeo.com/1258048954", "https://vimeo.com/1258048953", "https://vimeo.com/1258048952"] },
+  { title: "Mostakbal City", role: "Brand motion", agency: "Matter Branding", videos: ["https://vimeo.com/1257990628", "https://vimeo.com/1257990816"] },
+  { title: "Selah El Telmeez", role: "Rebranding", agency: "The Brand Company", videos: ["https://vimeo.com/1258051032", "https://vimeo.com/1258051031", "https://vimeo.com/1258051033", "https://vimeo.com/1258051034", "https://vimeo.com/1258051110", "https://vimeo.com/1258051116"] },
+  { title: "RVRS", role: "Font animation", agency: "Buzz & Co.", videos: ["https://vimeo.com/1258055808"] },
+  { title: "The Brand Company", role: "Rebranding", agency: "The Brand Company", videos: ["https://vimeo.com/1258048790"] },
+  { title: "Bank NXT", role: "Brand motion", agency: "Matter Branding", videos: ["https://vimeo.com/1258033859/f96843012c", "https://vimeo.com/1258033730/63b1accb93", "https://vimeo.com/1258033727/86880b0dad"] },
+  { title: "Buffalo Burger", role: "Brand motion", agency: "Matter Branding", videos: ["https://vimeo.com/1258049069", "https://vimeo.com/1258032361/9521512190"] },
+  { title: "Cairo Food Week", role: "Brand motion", agency: "Matter Branding", videos: ["https://vimeo.com/1258032218/70c266716b", "https://vimeo.com/1258032242/23fce5f881"] },
+  { title: "2023 Recap", role: "Showreel", agency: "Matter Branding", videos: ["https://vimeo.com/1257989844"] },
+  { title: "Egypt Foods", role: "Logo animation", agency: "Matter Branding", videos: ["https://vimeo.com/1258032455/94142f442d"] },
+  { title: "Just Fruits", role: "Brand video", agency: "Matter Branding", videos: ["https://vimeo.com/1258032538/24f4f72c2e"] },
+  { title: "Monginis", role: "Logo animation", agency: "Matter Branding", videos: ["https://vimeo.com/1258032565/0607092961"] },
+  { title: "Shell Homage", role: "Sound design", agency: "NTSAL", videos: ["https://vimeo.com/1258031128"] },
+  { title: "The Global Conference for Giftedness & Creativity", role: "Event branding",
+    agency: "The Generator",
+    videos: ["https://vimeo.com/1035285219", "https://vimeo.com/1035294647", "https://vimeo.com/1035290675"] },
+  { title: "Valu", role: "Personal study", agency: "Matter Branding", videos: ["https://vimeo.com/1258034124/01246761e8"] },
+  { title: "Kayan City", role: "Brand motion", agency: "The Brand Company", videos: ["https://vimeo.com/1258048621"] },
+  { title: "GFF Proposal", role: "Poster animation & typography", videos: ["https://vimeo.com/1258054442", "https://vimeo.com/1258054441", "https://vimeo.com/1258054444"] },
+  { title: "Hero", role: "Office branding", agency: "Artbox Studios", videos: ["https://vimeo.com/1258051162"] },
+  { title: "Wasla", role: "Identity animation", videos: ["https://vimeo.com/1258051437", "https://vimeo.com/1258051310", "https://vimeo.com/1258051311", "https://vimeo.com/1258051313", "https://vimeo.com/1258051312", "https://vimeo.com/1258051339", "https://vimeo.com/1258051369", "https://vimeo.com/1258051370", "https://vimeo.com/1258051371", "https://vimeo.com/1258051396", "https://vimeo.com/1258051435", "https://vimeo.com/1258051436"] },
+];
+
+// Experience
+const JOBS = [
+  ["The Brand Company", "Sep 2025 to present"],
+  ["NTSAL", "Jan to May 2025"],
+  ["Matter Branding", "Sep 2022 to Nov 2024"],
+  ["Voktech Agency", "Jul 2021 to Sep 2022"],
+];
+
+/* ===== STOP: no need to edit below ===== */
+const LOGOS = {};
+const brand = b => /\.(png|svg|jpe?g|webp)$/i.test(b) ? `<span><img src="${LOGOS[b] || b}" alt="" style="display:block;height:${/bank/.test(b) ? 1.5 : /mostakbal/.test(b) ? 1.9 : /hero/.test(b) ? 2.2 : /monginis/.test(b) ? 1.6 : /nola/.test(b) ? 2.2 : /selah/.test(b) ? 2.4 : 1.9}rem"></span>` : `<span>${b}</span>`;
+const linked = b => LINKS[b] ? brand(b).replace('<span>', `<span data-p="${LINKS[b]}" role="button" tabindex="0" aria-label="${LINKS[b]}">`) : brand(b);
+document.querySelector('.run').innerHTML = [].concat(BRANDS, BRANDS, BRANDS, BRANDS).map(linked).join('');
+document.querySelector('.grid').innerHTML = WORK.map(w => `<article tabindex="0" role="button"><div class="thumb">${w.cover ? `<img src="${w.cover}" alt="" style="width:100%;height:100%;object-fit:cover;min-height:0">` : `<span class="ph">&#9654;<b>${w.title}</b></span>`}</div><h3>${w.title}</h3><p>${w.role}</p>${w.agency ? `<p>Agency: ${w.agency}</p>` : ''}</article>`).join('');
+const box = document.getElementById('project');
+function player(u, tall) {
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/), gd = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  const src = vm ? `https://player.vimeo.com/video/${vm[1]}${vm[2] ? '?h=' + vm[2] : ''}` : gd ? `https://drive.google.com/file/d/${gd[1]}/preview` : '';
+  if (!src) return `<video src="${u}" controls playsinline preload="metadata"></video>`;
+  return `<iframe src="${src}" title="Video" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="width:100%;border:0;aspect-ratio:${tall ? '9/16;max-width:22rem;margin:auto' : '16/9'}"></iframe>`;
+}
+document.querySelectorAll('article').forEach((el, i) => {
+  const open = () => {
+    const w = WORK[i];
+    box.querySelector('h3').textContent = w.title;
+    box.querySelector('p').textContent = w.role;
+    box.querySelector('.desc').textContent = w.about || '';
+    box.querySelector('.agency').textContent = w.agency ? `Agency: ${w.agency}` : '';
+    box.querySelector('.vids').innerHTML = w.videos.length ? w.videos.map(v => player(v, w.tall)).join('') : '<div class="thumb">Videos coming soon</div>';
+    box.showModal();
+    box.querySelectorAll('iframe[src*="vimeo"]').forEach(f => vimeoInfo(f.src.match(/video\/(\d+)/)[1] + (/h=(\w+)/.test(f.src) ? '/' + RegExp.$1 : '')).then(d => {
+      if (!d) return;
+      f.style.aspectRatio = `${d.width}/${d.height}`;
+      if (d.height > d.width) { f.style.maxWidth = '22rem'; f.style.margin = 'auto'; }
+    }));
+  };
+  el.onclick = open;
+  el.onkeydown = e => { if (e.key === 'Enter') open(); };
+});
+const oembed = path => fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${path}`).then(r => r.ok ? r.json() : null).catch(() => null);
+// plain video number first (as the site did originally), then with the private code
+const vimeoInfo = path => oembed(path.split('/')[0]).then(d => d || (path.includes('/') ? oembed(path) : null));
+document.querySelectorAll('article').forEach((el, i) => {
+  const m = (WORK[i].videos[0] || '').match(/vimeo\.com\/(\d+(?:\/\w+)?)/);
+  if (m) vimeoInfo(m[1]).then(d => { if (d) el.querySelector('.thumb').innerHTML = `<img src="${d.thumbnail_url}" alt="" style="width:100%;height:100%;object-fit:cover;min-height:0">`; });
+});
+box.querySelector('button').onclick = () => box.close();
+box.onclose = () => box.querySelector('.vids').innerHTML = '';
+document.querySelector('ul').innerHTML = JOBS.map(j => `<li><b>${j[0]}</b><span>${j[1]}</span></li>`).join('');
+</script>
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')));
+document.querySelectorAll('.scrib').forEach(x=>io.observe(x));
+const L=[...document.querySelectorAll('#name b')],C=document.getElementById('ink'),g=C.getContext('2d');
+let pts=[],busy=false;
+function size(){const d=devicePixelRatio||1;C.width=innerWidth*d;C.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function draw(){const now=performance.now(),life=220;pts=pts.filter(p=>now-p.t<life);g.clearRect(0,0,innerWidth,innerHeight);
+if(pts.length>2){const q=[];for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(i-1,0)],b=pts[i],c=pts[i+1],d=pts[Math.min(i+2,pts.length-1)];
+for(let k=0;k<8;k++){const u=k/8,f=n=>.5*(2*b[n]+(c[n]-a[n])*u+(2*a[n]-5*b[n]+4*c[n]-d[n])*u*u+(3*b[n]-a[n]-3*c[n]+d[n])*u*u*u);q.push({x:f('x'),y:f('y'),t:f('t'),w:b.w+(c.w-b.w)*u})}}
+q.push(pts[pts.length-1]);const L1=[],R=[];
+q.forEach((p,i)=>{const a=q[Math.max(i-1,0)],c=q[Math.min(i+1,q.length-1)],dx=c.x-a.x,dy=c.y-a.y,m=Math.hypot(dx,dy)||1,age=Math.max(0,1-(now-p.t)/life),tip=Math.min(1,(q.length-1-i)/12,i/12),h=p.w*age*Math.sqrt(Math.max(0,tip))/2;
+L1.push([p.x-dy/m*h,p.y+dx/m*h]);R.push([p.x+dy/m*h,p.y-dx/m*h])});
+g.fillStyle='#161514';g.beginPath();L1.concat(R.reverse()).forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.fill()}
+busy=pts.length>0;if(busy)requestAnimationFrame(draw)}
+addEventListener('pointermove',e=>{if(calm)return;const t=performance.now(),l0=pts[pts.length-1],v=l0?Math.hypot(e.clientX-l0.x,e.clientY-l0.y)/Math.max(8,t-l0.t):0,w=Math.max(1,5.5-v*2.5);if(!l0||Math.hypot(e.clientX-l0.x,e.clientY-l0.y)>2)pts.push({x:e.clientX,y:e.clientY,t,w:l0?l0.w*.7+w*.3:w});if(!busy){busy=true;requestAnimationFrame(draw)}
+L.forEach(l=>{const r=l.parentNode.getBoundingClientRect(),x=r.left+l.offsetLeft-l.parentNode.offsetLeft+l.offsetWidth/2,y=r.top+l.offsetTop-l.parentNode.offsetTop+l.offsetHeight/2,dx=x-e.clientX,dy=y-e.clientY,d=Math.hypot(dx,dy),f=Math.max(0,1-d/140);l.style.transform=f?`translate(${dx*f*.4}px,${dy*f*.4}px) rotate(${dx*f*.15}deg)`:''})});
+document.querySelectorAll('article').forEach(a=>{a.onpointermove=e=>{if(calm)return;const r=a.getBoundingClientRect();a.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg) scale(1.03)`};a.onpointerleave=()=>a.style.transform=''});
+document.querySelectorAll('.tag span').forEach(w=>w.onpointerenter=()=>{if(calm||w.getAnimations().length)return;w.animate([{translate:'0 0',easing:'cubic-bezier(.2,.7,.4,1)'},{translate:'0 -30px',offset:.4,easing:'cubic-bezier(.6,0,.8,.4)'},{translate:'0 0',offset:.7,easing:'ease-out'},{translate:'0 -7px',offset:.85,easing:'ease-in'},{translate:'0 0'}],750)});
+</script>
+<script>
+const depth=[...document.querySelectorAll('.par')];
+addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const r=document.getElementById('art').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;
+depth.forEach(g=>g.style.translate=`${x*g.dataset.d}px ${y*g.dataset.d}px`)});
+</script>
+<script>
+/* brand bar: click a logo = its project, click elsewhere = stop / go, hold = faster */
+(() => {
+  const bar = document.querySelector('.marquee'), run = bar.querySelector('.run');
+  let paused = false, held = false, timer;
+  const anim = () => run.getAnimations()[0];
+  function openProject(title) {
+    const i = WORK.findIndex(w => w.title === title);
+    if (i < 0) return;
+    const card = document.querySelectorAll('article')[i];
+    card.scrollIntoView({ block: 'center' });
+    card.click();
+  }
+  // the logo turns to its own colour first, then its project opens
+  let opening;
+  function showProject(logo) {
+    clearTimeout(opening);
+    bar.querySelectorAll('.lit').forEach(x => x.classList.remove('lit'));
+    logo.classList.add('lit');
+    opening = setTimeout(() => openProject(logo.dataset.p), 500);
+  }
+  document.getElementById('project').addEventListener('close', () => bar.querySelectorAll('.lit').forEach(x => x.classList.remove('lit')));
+  bar.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    held = false;
+    timer = setTimeout(() => { held = true; const a = anim(); if (a) { a.playbackRate = 4; a.play(); bar.classList.add('fast'); } }, 250);
+  });
+  const release = () => {
+    clearTimeout(timer);
+    bar.classList.remove('fast');
+    const a = anim();
+    if (held && a) { a.playbackRate = 1; if (paused) a.pause(); }
+  };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => bar.addEventListener(t, release));
+  bar.addEventListener('contextmenu', e => e.preventDefault());
+  bar.addEventListener('click', e => {
+    if (held) { held = false; return; }
+    const logo = e.target.closest('[data-p]');
+    // only the logo itself opens its project; the space around it stops / starts the bar
+    if (logo) {
+      const r = document.createRange();
+      r.selectNodeContents(logo);
+      const box = (logo.querySelector('img') || r).getBoundingClientRect();
+      if (e.clientX > box.left - 8 && e.clientX < box.right + 8 && e.clientY > box.top - 8 && e.clientY < box.bottom + 8) return showProject(logo);
+    }
+    const a = anim();
+    if (!a) return;
+    paused = !paused;
+    paused ? a.pause() : a.play();
+  });
+  bar.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.p) showProject(e.target); });
+})();
+</script>
+<script>
+/* the two frame lines of the brand bar: wave while held, then calm down slowly */
+(() => {
+  const bar = document.querySelector('.marquee');
+  const lines = ['t', 'b'].map(side => {
+    bar.insertAdjacentHTML('beforeend', `<svg class="edge ${side}" aria-hidden="true"><path/></svg>`);
+    return bar.lastElementChild.firstChild;
+  });
+  let amp = 0, phase = 0, last = 0, running = false;
+  function paint() {
+    const w = bar.clientWidth;
+    lines.forEach((line, n) => {
+      let d = 'M0 8';
+      for (let x = 8; x <= w + 8; x += 8) d += `L${x} ${(8 + amp * Math.sin(x * .025 - phase + n * 2.4) * (.75 + .25 * Math.sin(x * .007 + phase * .3))).toFixed(2)}`;
+      line.setAttribute('d', d);
+    });
+  }
+  function tick(now) {
+    const dt = Math.min(50, now - last), fast = bar.classList.contains('fast');
+    last = now;
+    amp += ((fast ? 2.5 : 0) - amp) * (1 - Math.exp(-dt / (fast ? 90 : 500)));
+    phase += dt * (.003 + amp * .002);
+    if (!fast && amp < .05) amp = 0;
+    paint();
+    running = fast || amp > 0;
+    if (running) requestAnimationFrame(tick);
+  }
+  new MutationObserver(() => {
+    if (!running && bar.classList.contains('fast')) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+  }).observe(bar, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', paint);
+  paint();
+})();
+</script>
+</body>
+</html>
